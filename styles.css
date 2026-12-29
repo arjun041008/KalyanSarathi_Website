@@ -1,0 +1,319 @@
+/* Fonts are bundled with the site (no Google Fonts request). Only the weights used are imported.
+   Noto Sans Devanagari is only downloaded by the browser when Devanagari text is on the page. */
+@import "@fontsource/dm-sans/latin-400.css";
+@import "@fontsource/dm-sans/latin-500.css";
+@import "@fontsource/dm-sans/latin-600.css";
+@import "@fontsource/dm-sans/latin-700.css";
+/* Declared here instead of imported: the fontsource file has no unicode-range, so the browser would
+   download it in English too (for the ₹ sign and dashes). This range is Devanagari only. */
+@font-face {
+  font-family: "Noto Sans Devanagari"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("./node_modules/@fontsource/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-400-normal.woff2") format("woff2");
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+25CC, U+A830-A839, U+A8E0-A8FF;
+}
+@font-face {
+  font-family: "Noto Sans Devanagari"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url("./node_modules/@fontsource/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-500-normal.woff2") format("woff2");
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+25CC, U+A830-A839, U+A8E0-A8FF;
+}
+@font-face {
+  font-family: "Noto Sans Devanagari"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("./node_modules/@fontsource/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-600-normal.woff2") format("woff2");
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+25CC, U+A830-A839, U+A8E0-A8FF;
+}
+@font-face {
+  font-family: "Noto Sans Devanagari"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("./node_modules/@fontsource/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-700-normal.woff2") format("woff2");
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+25CC, U+A830-A839, U+A8E0-A8FF;
+}
+:root {
+  --cream: #fbf7f0;
+  --purple: #43105f;
+  --purple-soft: #efe6f1;
+  --muted: #765f7f;
+  --line: #dfd2e0;
+  --white: #ffffff;
+  /* DM Sans has no Devanagari, so the browser falls through to Noto Sans Devanagari (declared above), then system fonts. */
+  --sans: "DM Sans", "Noto Sans Devanagari", "Kohinoor Devanagari", "Nirmala UI", "Mangal", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--cream); color: var(--purple); font-family: var(--sans); font-size: 16px; line-height: 1.5; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+button { cursor: pointer; }
+.site-header { height: 110px; padding: 0 max(5.5vw, 32px); display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); background: var(--cream); position: relative; z-index: 5; }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 18px; letter-spacing: -.04em; }
+.brand-icon { width: 52px; height: 52px; border-radius: 14px; object-fit: cover; display: block; }
+.brand em { font-style: normal; font-weight: 400; }
+.nav-links { display: flex; align-items: center; gap: 34px; color: var(--purple); font-size: 14px; margin-left: auto; }
+.nav-links a { transition: opacity .2s ease; }
+.nav-links a:hover { opacity: .62; }
+.nav-download { border-bottom: 1px solid var(--purple); padding-bottom: 4px; }
+.menu-toggle { display: none; border: 0; background: transparent; }
+.lang-toggle { display: flex; margin-left: 28px; border: 1px solid var(--purple); flex-shrink: 0; }
+.lang-toggle button { border: 0; background: transparent; color: var(--purple); font-size: 14px; font-weight: 600; padding: 7px 12px; min-height: 36px; line-height: 1.2; }
+.lang-toggle button[aria-pressed="true"] { background: var(--purple); color: #fff; }
+.lang-toggle button:focus-visible, .menu-toggle:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
+/* Text pieces that contain "\n" in i18n.js become real line breaks. */
+h1, h2 { white-space: pre-line; }
+.section-kicker b { font-weight: inherit; }
+.section-shell { max-width: 1240px; margin: 0 auto; padding-left: 38px; padding-right: 38px; }
+/* The text column takes all the room the phone does not need. With a 42%/58% split, "Opportunities"
+   was wider than its column and ran onto the image at every desktop width. */
+.hero { min-height: 690px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 58px; align-items: center; padding-top: 90px; padding-bottom: 82px; }
+.hero .eyebrow { color: var(--muted); font-size: 15px; font-weight: 600; margin-bottom: 20px; }
+.hero h1, .intro h2, .steps-heading h2, .preview-heading h2, .feedback-copy h2, .download-copy h2 { color: var(--purple); font-family: var(--sans); font-weight: 500; letter-spacing: -.075em; line-height: .98; margin: 0; }
+.hero h1 { font-size: clamp(62px, 7vw, 112px); }
+.hero-text { max-width: 400px; color: var(--purple); font-size: 21px; line-height: 1.35; margin: 44px 0 0; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 32px; }
+.hero-actions .button { min-height: 48px; font-size: 15px; }
+.hero-actions .text-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; }
+.trust-row { margin: 28px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.trust-row strong { color: var(--purple); }
+.hero-art { display: grid; place-items: center; background: var(--purple-soft); border: 1px solid var(--line); padding: 40px 32px; }
+/* A plain CSS phone frame. The height follows the screenshot (height: auto), so any image size works. */
+.phone { width: min(100%, 250px); padding: 9px; background: #1f0a2c; border-radius: 34px; box-shadow: 0 24px 48px #43105f33; }
+.hero-shot { display: block; width: 100%; height: auto; border-radius: 25px; }
+.section-kicker { color: var(--purple); display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.section-kicker span { display: inline-block; width: 30px; height: 1px; background: currentColor; }
+.intro { padding-top: 120px; padding-bottom: 116px; border-top: 1px solid var(--line); }
+.intro-grid { display: grid; grid-template-columns: 50% 42%; gap: 8%; padding: 35px 0 70px; }
+.intro h2, .steps-heading h2, .preview-heading h2, .feedback-copy h2, .download-copy h2 { font-size: clamp(42px, 5.2vw, 70px); }
+.intro p { color: var(--muted); font-size: 15px; line-height: 1.8; margin: 4px 0 18px; }
+.intro .lead { color: var(--purple); font-size: 20px; line-height: 1.5; margin: 0 0 18px; }
+.stats-row { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); padding-top: 28px; }
+.stat { padding-right: 25px; border-right: 1px solid var(--line); }
+.stat + .stat { padding-left: 28px; }
+.stat:last-child { border: 0; }
+.stat strong { color: var(--purple); font-size: 30px; font-weight: 500; letter-spacing: -.05em; display: block; }
+.stat strong span { font-size: 14px; font-weight: 400; letter-spacing: 0; }
+.stat small { display: block; max-width: 160px; color: var(--muted); font-size: 12px; line-height: 1.45; margin-top: 5px; }
+.opportunity-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 72px; }
+.opportunity-card { margin: 0; }
+.opportunity-image { aspect-ratio: 3 / 2; border: 1px solid var(--line); display: grid; place-items: center; color: var(--purple); }
+.opportunity-image svg { width: 72px; height: 72px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.opportunity-image-one { background: #e8dff0; }
+.opportunity-image-two { background: #eee4d5; }
+.opportunity-image-three { background: #dce7df; }
+.opportunity-card h3 { color: var(--purple); font-size: 15px; font-weight: 600; margin: 13px 0 3px; }
+.opportunity-card p { color: var(--muted); font-size: 13px; line-height: 1.5; margin: 0; }
+.steps-section { padding-top: 20px; padding-bottom: 122px; }
+.steps-heading { display: flex; align-items: end; justify-content: space-between; padding: 35px 0 50px; }
+.steps-heading p, .preview-heading p { max-width: 290px; color: var(--muted); font-size: 14px; line-height: 1.7; margin: 0; }
+.steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+.steps-grid article { min-height: 230px; padding: 28px 30px 20px 0; border-right: 1px solid var(--line); }
+.steps-grid article + article { padding-left: 30px; }
+.steps-grid article:last-child { border: 0; }
+.step-number { color: var(--muted); font-size: 13px; }
+.step-icon { width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid var(--purple); border-radius: 50%; color: var(--purple); font-size: 20px; margin: 28px 0 18px; }
+.steps-grid h3 { color: var(--purple); font-size: 18px; font-weight: 600; margin: 0 0 7px; }
+.steps-grid p { max-width: 225px; color: var(--muted); font-size: 14px; line-height: 1.65; margin: 0; }
+.preview-section { max-width: none; padding-top: 90px; padding-bottom: 100px; background: var(--purple); color: var(--white); padding-left: max(calc((100vw - 1164px) / 2), 38px); padding-right: max(calc((100vw - 1164px) / 2), 38px); }
+.preview-section .section-kicker, .preview-section .preview-heading h2 { color: var(--white); }
+.preview-heading { display: flex; align-items: end; justify-content: space-between; padding: 35px 0 45px; }
+.preview-heading p { color: #d9c9de; }
+/* fr units for the same reason as .hero: percentages + gap overflowed between 900px and about 1250px.
+   align-items: center keeps the tab list vertically centred next to the screenshot. */
+.preview-layout { display: grid; grid-template-columns: minmax(0, 45fr) minmax(0, 55fr); gap: 50px; align-items: center; }
+.preview-tabs { display: flex; flex-direction: column; gap: 0; }
+.preview-tab { border: 0; border-bottom: 1px solid #795488; background: transparent; color: #d9c9de; display: grid; grid-template-columns: 32px 1fr 20px; grid-template-rows: auto auto; text-align: left; padding: 20px 0; }
+.preview-tab span { grid-row: span 2; color: #d9c9de; font-size: 13px; }
+.preview-tab b { color: var(--white); font-size: 14px; font-weight: 600; }
+.preview-tab small { color: #d9c9de; font-size: 12px; margin-top: 3px; }
+.preview-tab i { grid-column: 3; grid-row: 1 / 3; align-self: center; color: #fff; font-style: normal; opacity: 0; }
+.preview-tab.active { border-bottom-color: #fff; }
+.preview-tab.active i { opacity: 1; }
+.screen-stage { min-height: 430px; background: var(--cream); border: 1px solid var(--line); border-radius: 0; display: grid; place-items: center; }
+.app-window { width: 90%; height: 80%; background: var(--purple-soft); border: 1px dashed var(--purple); box-shadow: none; border-radius: 0; color: var(--purple); }
+.app-window-content { height: 100%; padding: 0; }
+.media-placeholder { height: 100%; display: grid; place-items: center; align-content: center; gap: 6px; text-align: center; color: var(--purple); }
+.media-placeholder span { font-size: 14px; font-weight: 600; }
+.media-placeholder small { color: var(--muted); font-size: 12px; }
+/* fr units, not %: 55% + 45% + a 10% gap added up to 110% and caused sideways scrolling on desktop */
+.feedback-section { display: grid; grid-template-columns: minmax(0, 55fr) minmax(0, 45fr); gap: 10%; padding-top: 124px; padding-bottom: 128px; }
+.feedback-quote { padding-left: 68px; overflow: hidden; position: relative; }
+.quote-mark { color: var(--purple); font-size: 72px; line-height: .6; position: absolute; top: 0; left: 0; }
+.feedback-quote blockquote { min-height: 140px; color: var(--purple); font-size: 27px; font-weight: 500; line-height: 1.35; letter-spacing: -.04em; margin: 0 0 28px; transition: opacity .2s ease; }
+.quote-person { display: flex; align-items: center; gap: 10px; }
+.person-avatar { width: 31px; height: 31px; display: grid; place-items: center; border: 1px solid var(--purple); border-radius: 50%; color: var(--purple); font-size: 12px; }
+.quote-person b, .quote-person small { display: block; }
+.quote-person b { color: var(--purple); font-size: 12px; }
+.quote-person small { color: var(--muted); font-size: 12px; }
+.quote-controls { display: flex; align-items: center; gap: 13px; color: var(--muted); font-size: 12px; margin-top: 48px; }
+.quote-controls button { width: 31px; height: 31px; border: 1px solid var(--purple); border-radius: 50%; background: transparent; color: var(--purple); }
+.quote-controls button[aria-disabled="true"] { cursor: default; opacity: .3; }
+.feedback-copy { padding-top: 27px; }
+.feedback-copy h2 { margin: 25px 0 20px; }
+.feedback-copy p { max-width: 330px; color: var(--muted); font-size: 14px; line-height: 1.7; margin-bottom: 27px; }
+.text-link { border-bottom: 1px solid var(--purple); color: var(--purple); font-size: 14px; font-weight: 600; padding-bottom: 5px; }
+.text-link span + span { margin-left: 8px; }
+.download-section { max-width: none; min-height: 390px; padding-top: 96px; padding-bottom: 96px; display: grid; grid-template-columns: 1fr; align-items: center; overflow: hidden; background: var(--purple); color: #fff; padding-left: max(calc((100vw - 1164px) / 2), 38px); padding-right: max(calc((100vw - 1164px) / 2), 38px); }
+.download-copy .section-kicker, .download-copy h2 { color: #fff; }
+.download-copy h2 { margin: 25px 0 18px; }
+.download-copy p { max-width: 420px; color: #e9dff0; font-size: 14px; line-height: 1.7; }
+.download-actions { display: flex; align-items: center; gap: 15px; margin-top: 20px; }
+.download-note { font-weight: 600; color: #fff !important; margin: 0 0 4px; }
+/* The download link (its href is in index.html). */
+.store-button { display: inline-flex; align-items: center; gap: 12px; border: 1px solid #d9c9de; border-radius: 0; background: #fff; color: var(--purple); padding: 12px 18px; min-height: 52px; text-align: left; }
+.store-button .play-store-icon { display: block; color: var(--purple); font-size: 20px; }
+.store-button small, .store-button b { display: block; }
+.store-button small { color: var(--purple); font-size: 12px; letter-spacing: .08em; }
+.store-button b { font-size: 15px; font-weight: 600; }
+.button { display: inline-flex; align-items: center; gap: 17px; border: 0; border-radius: 0; padding: 14px 20px; font-size: 13px; font-weight: 600; }
+.button-primary { background: var(--purple); color: #fff; }
+.button-primary span { font-size: 16px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+.site-footer { background: var(--purple); color: #e9dff0; padding: 44px max(5.5vw, 38px) 23px; }
+.footer-top { display: flex; align-items: center; border-bottom: 1px solid #795488; padding-bottom: 38px; }
+.footer-brand { color: #fff; }
+.footer-top > p { margin: 0 0 0 35px; font-size: 14px; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 0 28px; margin-left: auto; font-size: 12px; }
+.footer-bottom { display: flex; justify-content: space-between; padding-top: 20px; color: #d9c9de; font-size: 12px; }
+/* Contact us: email and phone, under the footer links. */
+.footer-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; border-bottom: 1px solid #795488; padding: 18px 0; font-size: 14px; }
+.footer-contact-title { margin: 0; color: #fff; font-weight: 600; }
+.footer-contact ul { display: flex; flex-wrap: wrap; gap: 0 28px; margin: 0; padding: 0; list-style: none; }
+.footer-contact a { gap: 10px; color: #fff; text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
+/* The five nav links do not fit next to the logo and language toggle below about 960px
+   (at 768px they wrapped and collided with the logo), so the menu button takes over here. */
+@media (max-width: 960px) {
+  .lang-toggle { margin-left: auto; }
+  .menu-toggle { display: flex; flex-direction: column; gap: 5px; padding: 0; margin-left: 4px; }
+  .nav-links a { width: 100%; justify-content: flex-start; }
+  .menu-toggle span { width: 22px; height: 1px; background: var(--purple); }
+  .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 25px 20px; background: var(--cream); border-bottom: 1px solid var(--line); box-shadow: 0 12px 24px #43105f14; }
+  .nav-links.open { display: flex; }
+  .nav-download { width: 100%; padding: 12px 0; }
+}
+@media (max-width: 900px) {
+  .section-shell { padding-left: 25px; padding-right: 25px; }
+  .hero { grid-template-columns: minmax(0, 1fr); min-height: auto; padding-top: 70px; }
+  .hero-art { padding: 32px 24px; }
+  .intro-grid, .feedback-section { grid-template-columns: 1fr; gap: 36px; }
+  .preview-layout { grid-template-columns: 1fr; gap: 32px; }
+  .preview-tabs { max-width: 540px; }
+  .download-section { grid-template-columns: 1fr; padding-top: 70px; padding-bottom: 70px; }
+}
+@media (max-width: 620px) {
+  .site-header { height: 78px; padding: 0 20px; }
+  .brand-icon { width: 44px; height: 44px; }
+  .brand { gap: 8px; }
+  .lang-toggle button { padding: 6px 8px; }
+  .hero { padding-top: 58px; padding-bottom: 60px; }
+  .hero h1 { font-size: min(56px, 15vw); } /* "Opportunities" must fit narrow phones */
+  .hero-text { font-size: 18px; margin-top: 28px; }
+  .hero-art { padding: 24px 16px; }
+  .phone { width: min(100%, 220px); }
+  .intro, .feedback-section { padding-top: 78px; padding-bottom: 80px; }
+  .intro-grid, .steps-heading, .preview-heading { display: block; }
+  .intro-grid { padding-top: 28px; padding-bottom: 46px; }
+  .intro-grid > div, .steps-heading p, .preview-heading p { margin-top: 26px; }
+  .stats-row, .steps-grid { grid-template-columns: 1fr; }
+  .opportunity-grid { grid-template-columns: 1fr; gap: 28px; margin-top: 48px; }
+  .stat, .stat + .stat { border-right: 0; border-bottom: 1px solid var(--line); padding: 0 0 18px; }
+  .stat:last-child { border-bottom: 0; }
+  .steps-section { padding-bottom: 80px; }
+  .steps-grid article, .steps-grid article + article { min-height: 0; border-right: 0; border-bottom: 1px solid var(--line); padding: 24px 0; }
+  .steps-grid article:last-child { border-bottom: 0; }
+  .preview-section { padding-left: 20px; padding-right: 20px; padding-top: 68px; }
+  .screen-stage { min-height: 300px; }
+  .feedback-quote { padding-left: 42px; }
+  .feedback-quote blockquote { font-size: 23px; }
+  .quote-mark { font-size: 60px; }
+  .site-footer { padding-left: 25px; padding-right: 25px; }
+  .footer-top { display: block; }
+  .footer-top > p { margin: 20px 0; }
+  .footer-contact { display: block; }
+  .footer-contact ul { display: block; }
+  .footer-links { flex-wrap: wrap; gap: 17px; margin: 0; }
+  .footer-bottom { display: block; line-height: 1.8; }
+  .footer-bottom span { display: block; }
+}
+@media (max-width: 360px) {
+  .site-header { padding: 0 12px; }
+  .brand { font-size: 17px; } /* keeps the name clear of the language buttons in Hindi */
+  .brand-icon { width: 36px; height: 36px; }
+}
+
+/* ---------- Hindi (Devanagari) adjustments ----------
+   Devanagari has tall headline strokes and matras above and below the line, so:
+   no negative letter-spacing (it breaks conjuncts), more line-height, slightly smaller display sizes,
+   and long words are allowed to wrap instead of overflowing on narrow phones. */
+:lang(hi) body, body:lang(hi) { line-height: 1.7; }
+:lang(hi) .brand, :lang(hi) .section-kicker, :lang(hi) .stat strong, :lang(hi) .feedback-quote blockquote, :lang(hi) .nav-links, :lang(hi) .button { letter-spacing: 0; }
+:lang(hi) .hero h1, :lang(hi) .intro h2, :lang(hi) .steps-heading h2, :lang(hi) .preview-heading h2, :lang(hi) .feedback-copy h2, :lang(hi) .download-copy h2 { letter-spacing: 0; line-height: 1.25; }
+:lang(hi) .hero h1 { font-size: clamp(48px, 5.6vw, 88px); }
+:lang(hi) .intro h2, :lang(hi) .steps-heading h2, :lang(hi) .preview-heading h2, :lang(hi) .feedback-copy h2, :lang(hi) .download-copy h2 { font-size: clamp(34px, 4.4vw, 58px); }
+:lang(hi) .hero-text { line-height: 1.6; }
+:lang(hi) .intro p, :lang(hi) .steps-grid p, :lang(hi) .feedback-copy p, :lang(hi) .download-copy p { line-height: 1.85; }
+:lang(hi) .intro .lead { line-height: 1.7; }
+:lang(hi) .feedback-quote blockquote { line-height: 1.6; }
+:lang(hi) .stat small, :lang(hi) .steps-grid p, :lang(hi) .opportunity-card p { max-width: none; line-height: 1.7; }
+:lang(hi) .store-button small { font-size: 12px; letter-spacing: 0; }
+:lang(hi) .section-kicker { line-height: 1.5; }
+:lang(hi) .section-kicker { text-transform: none; }
+:lang(hi) .button, :lang(hi) .text-link { line-height: 1.5; }
+:lang(hi) h1, :lang(hi) h2, :lang(hi) h3, :lang(hi) p, :lang(hi) .nav-links a, :lang(hi) .button, :lang(hi) .store-button b { overflow-wrap: anywhere; }
+/* Hindi button labels are longer, so let buttons wrap rather than overflow. */
+:lang(hi) .button { max-width: 100%; }
+@media (max-width: 620px) {
+  :lang(hi) .hero h1 { font-size: 44px; }
+  :lang(hi) .intro h2, :lang(hi) .steps-heading h2, :lang(hi) .preview-heading h2, :lang(hi) .feedback-copy h2, :lang(hi) .download-copy h2 { font-size: 34px; }
+  :lang(hi) .feedback-quote blockquote { font-size: 20px; }
+  :lang(hi) .hero-text { font-size: 17px; }
+  :lang(hi) .nav-download { padding: 12px 0; }
+  :lang(hi) .footer-bottom { font-size: 12px; }
+}
+
+.quote-leadin { margin: 0 0 12px; color: var(--muted); font-size: 14px; font-weight: 600; }
+.quote-leadin:empty { display: none; }
+
+/* ---------- Touch targets (at least 44 x 44 px) ---------- */
+.lang-toggle button { min-width: 44px; min-height: 44px; }
+.menu-toggle { min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
+.quote-controls button { width: 44px; height: 44px; }
+.preview-tab { min-height: 44px; }
+.footer-links a, .footer-contact a, .text-link { display: inline-flex; align-items: center; min-height: 44px; }
+.nav-links a { min-height: 44px; display: inline-flex; align-items: center; }
+.lang-toggle button:focus-visible { outline-offset: -3px; }
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+.nav-links a { min-width: 44px; }
+/* The "हिन्दी" button is always on screen, even in English. Use the phone's own Devanagari font for it so
+   English visitors do not download the web font; the web font stays as the last fallback. */
+.lang-toggle button[lang="hi"] { font-family: "Kohinoor Devanagari", "Nirmala UI", "Mangal", sans-serif, "Noto Sans Devanagari"; }
+
+.store-button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+/* App screenshot (shown only when a file exists in assets/app/). The window shrinks to a phone-sized
+   width and the image keeps its own 540x1136 shape (from the width/height attributes). */
+.app-shot { width: 100%; height: auto; display: block; }
+.app-window.has-shot { width: min(100%, 290px); height: auto; border-style: solid; background: var(--cream); }
+.screen-stage:has(.has-shot) { min-height: 0; padding: 40px 24px; }
+@media (max-width: 620px) {
+  .app-window.has-shot { width: min(100%, 250px); }
+  .screen-stage:has(.has-shot) { padding: 28px 16px; }
+}
+[hidden] { display: none !important; }
+
+/* ---------- Keyboard focus ----------
+   One visible ring for every link and button (the browser default was a thin blue ring that was hard to
+   see on the purple sections). White on the purple sections, purple elsewhere. */
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
+.preview-section :focus-visible, .download-section :focus-visible, .site-footer :focus-visible { outline-color: #fff; }
+
+/* ---------- Footer note ---------- */
+.footer-note { margin: 16px 0 0; color: #d9c9de; font-size: 12px; line-height: 1.6; }
+
+/* Privacy policy at the very end of the footer: a collapsed section that opens in place. */
+.footer-privacy { margin-top: 20px; border-top: 1px solid rgba(255, 255, 255, .18); padding-top: 14px; }
+.footer-privacy summary { cursor: pointer; color: #fff; font-size: 14px; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.privacy-body { max-width: 760px; color: #e9dff0; font-size: 13px; line-height: 1.7; }
+.privacy-body h3 { color: #fff; font-size: 14px; font-weight: 600; margin: 18px 0 4px; }
+.privacy-body p { margin: 0 0 8px; white-space: pre-line; }
+.privacy-website { font-style: italic; }
