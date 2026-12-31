@@ -5,7 +5,7 @@
 
 export const translations = {
   en: {
-    'meta.title': 'KalyanSarathi — Find the support meant for you',
+    'meta.title': 'KalyanSarathi: Find the support meant for you',
     'meta.description': 'KalyanSarathi helps you discover government schemes you may be eligible for.',
 
     'lang.group': 'Language',
@@ -31,7 +31,7 @@ export const translations = {
     'hero.shot.alt': 'The KalyanSarathi app on a phone: a short form asking for your state, age and gender.',
     'why.kicker': 'Why this matters',
     'why.title': 'A helping hand\nwhen it counts.',
-    'why.lead': 'Many people never claim the support they qualify for—not because help doesn’t exist, but because finding it can feel impossible.',
+    'why.lead': 'Many people never claim the support they qualify for, not because help doesn’t exist, but because finding it can feel impossible.',
     'why.body': 'Complex forms, unfamiliar words, and scattered information create a gap between people and the support they deserve. KalyanSarathi is here to close that gap, one clear answer at a time.',
     'stats.users.unit': '+ users',
     'stats.users.label': 'reached with practical guidance',
@@ -89,7 +89,7 @@ export const translations = {
 
     'footer.tagline': 'Your path to empowerment.',
     'footer.contact': 'Contact us',
-    'footer.copyright': '© {year} KalyanSarathi. Made with care in Hyderabad.',
+    'footer.copyright': '© {year} KalyanSarathi',
     'footer.motto': 'For every family, every possibility.',
     'footer.note': 'Not a government app. Advice is written with AI from official scheme details. Check the official page before you apply.',
     'privacy.title': 'Privacy policy',
@@ -119,7 +119,7 @@ export const translations = {
   },
 
   hi: {
-    'meta.title': 'कल्याणसारथी — आपके लिए बनी सहायता खोजें',
+    'meta.title': 'कल्याणसारथी: आपके लिए बनी सहायता खोजें',
     'meta.description': 'कल्याणसारथी आपको उन सरकारी योजनाओं को खोजने में मदद करता है, जिनके लिए आप पात्र हो सकते हैं।',
 
     'lang.group': 'भाषा',
@@ -145,7 +145,7 @@ export const translations = {
     'hero.shot.alt': 'फ़ोन पर कल्याणसारथी ऐप: आपका राज्य, उम्र और लिंग पूछने वाला छोटा फ़ॉर्म।',
     'why.kicker': 'यह क्यों ज़रूरी है',
     'why.title': 'ज़रूरत के समय\nमदद का हाथ।',
-    'why.lead': 'बहुत से लोग वह सहायता कभी ले ही नहीं पाते जिसके वे हक़दार हैं—इसलिए नहीं कि मदद है ही नहीं, बल्कि इसलिए कि उसे ढूँढ पाना नामुमकिन-सा लगता है।',
+    'why.lead': 'बहुत से लोग वह सहायता कभी ले ही नहीं पाते जिसके वे हक़दार हैं, इसलिए नहीं कि मदद है ही नहीं, बल्कि इसलिए कि उसे ढूँढ पाना नामुमकिन-सा लगता है।',
     'why.body': 'उलझे हुए फ़ॉर्म, अनजाने शब्द और बिखरी हुई जानकारी लोगों और उनके हक़ की सहायता के बीच दूरी बना देते हैं। कल्याणसारथी इस दूरी को मिटाने के लिए है, एक-एक साफ़ जवाब के साथ।',
     'stats.users.unit': '+ उपयोगकर्ता',
     'stats.users.label': 'व्यावहारिक मार्गदर्शन से जुड़े',
@@ -202,7 +202,7 @@ export const translations = {
 
     'footer.tagline': 'सशक्त बनने की आपकी राह।',
     'footer.contact': 'संपर्क करें',
-    'footer.copyright': '© {year} कल्याणसारथी। हैदराबाद में पूरे मन से बनाया गया।',
+    'footer.copyright': '© {year} कल्याणसारथी',
     'footer.motto': 'हर परिवार के लिए, हर संभावना के लिए।',
     'footer.note': 'यह सरकारी ऐप नहीं है। सलाह आधिकारिक योजना जानकारी से AI की मदद से लिखी जाती है। आवेदन से पहले आधिकारिक पेज देखें।',
     'privacy.title': 'गोपनीयता नीति',
