@@ -1,14 +1,7 @@
-// All translatable text lives here. Keys are used in index.html via
-//   data-i18n="key"                      -> replaces the element's text
-//   data-i18n-attr="attr:key;attr2:key"  -> sets attributes (alt, placeholder, aria-label, content)
-// "\n" in a value becomes a line break (the CSS uses white-space: pre-line).
-// "{name}" style placeholders are filled in by t() in script.js.
-//
-// Style notes for the Hindi (hi) text:
-// - Brand: always "कल्याणसारथी" in Hindi text. Only the logo/wordmark at the top left stays "KalyanSarathi" (it is in index.html, not here).
-// - Numbers, the email address and the phone number are not translated.
-// - Testimonial quotes are NOT translated: they are shown in their original English (see script.js).
-// - DRAFT: this Hindi needs review by a native speaker before launch.
+// All translatable text. index.html uses it through data-i18n="key" and data-i18n-attr="attr:key;attr2:key".
+// "\n" is a line break; "{name}" is filled in by t() in script.js.
+// In Hindi the brand is always "कल्याणसारथी"; only the logo stays "KalyanSarathi".
+// DRAFT: the Hindi needs review by a native speaker.
 
 export const translations = {
   en: {
@@ -40,7 +33,6 @@ export const translations = {
     'why.title': 'A helping hand\nwhen it counts.',
     'why.lead': 'Many people never claim the support they qualify for—not because help doesn’t exist, but because finding it can feel impossible.',
     'why.body': 'Complex forms, unfamiliar words, and scattered information create a gap between people and the support they deserve. KalyanSarathi is here to close that gap, one clear answer at a time.',
-    // The 300+ users and ₹30 lakh figures are the owner's (see README). The numbers are in index.html.
     'stats.users.unit': '+ users',
     'stats.users.label': 'reached with practical guidance',
     'stats.advice.unit': ' lakh',
@@ -72,10 +64,7 @@ export const translations = {
     'preview.tab2.title': 'Your schemes',
     'preview.tab3.title': 'Clear guidance',
     'preview.tabs.label': 'App preview screens',
-    'preview.soon': 'Screenshot coming soon',
-    'preview.media.hint': 'App screenshots will appear here soon.',
-    'preview.shot.alt': 'App screenshot: {title}',
-    // Alt text for the real screenshots in assets/app/ (screen-1 to screen-3). Update these if you replace the images.
+    // Update these if you replace the screenshots.
     'preview.shot1.alt': 'KalyanSarathi app screenshot: the short form, partly filled in (state Uttar Pradesh, age 35, male).',
     'preview.shot2.alt': 'KalyanSarathi app screenshot: “Schemes that fit you best”, with PM-Kisan Samman Nidhi first, short personal advice on what you get and how to apply, and a “How to apply” button to open the card.',
     'preview.shot3.alt': 'KalyanSarathi app screenshot: the PM-Kisan card opened, showing the three steps to apply first, then the link to the official application page and why the scheme matches you.',
@@ -189,9 +178,6 @@ export const translations = {
     'preview.tab2.title': 'आपकी योजनाएं',
     'preview.tab3.title': 'साफ़ मार्गदर्शन',
     'preview.tabs.label': 'ऐप की झलक के हिस्से',
-    'preview.soon': 'स्क्रीनशॉट जल्द आएगा',
-    'preview.media.hint': 'ऐप के स्क्रीनशॉट यहाँ जल्द दिखेंगे।',
-    'preview.shot.alt': 'ऐप का स्क्रीनशॉट: {title}',
     'preview.shot1.alt': 'कल्याणसारथी ऐप का स्क्रीनशॉट: छोटा फ़ॉर्म, कुछ सवालों के जवाब भरे हुए (राज्य उत्तर प्रदेश, उम्र 35, पुरुष)।',
     'preview.shot2.alt': 'कल्याणसारथी ऐप का स्क्रीनशॉट: “आपके लिए सबसे उपयुक्त योजनाएं”, सबसे ऊपर प्रधानमंत्री किसान सम्मान निधि, हिन्दी में छोटी निजी सलाह और कार्ड खोलने के लिए “आवेदन कैसे करें” बटन के साथ।',
     'preview.shot3.alt': 'कल्याणसारथी ऐप का स्क्रीनशॉट: खुला हुआ प्रधानमंत्री किसान सम्मान निधि कार्ड, जिसमें सबसे पहले आवेदन के तीन कदम और फिर आधिकारिक आवेदन पेज का लिंक दिखता है (कदम अंग्रेज़ी में, जैसा प्रकाशित हुआ, साथ में “हिंदी में समझाएं” बटन)।',
